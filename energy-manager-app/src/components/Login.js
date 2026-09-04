@@ -21,11 +21,13 @@ const Login = () => {
   return (
     <div className="container">
       <h1>Energy Manager</h1>
-      <GoogleOAuthProvider clientId="987408573929-h369na3duh70tbmgullh8ccbu6dptna7.apps.googleusercontent.com">
+      <GoogleOAuthProvider
+        clientId={process.env.REACT_APP_GOOGLE_CLIENT_ID}
+      >
         <GoogleLogin
           onSuccess={handleSuccess}
           onError={handleError}
-          redirect_uri="http://localhost:3000"
+          redirect_uri={process.env.REACT_APP_GOOGLE_REDIRECT_URI}
         />
       </GoogleOAuthProvider>
     </div>
